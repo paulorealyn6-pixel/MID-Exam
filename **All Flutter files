@@ -1,0 +1,162 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyProfileApp());
+}
+
+class MyProfileApp extends StatelessWidget {
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("GRC"),
+        backgroundColor: Colors.red[300],
+      ),
+      drawer: Drawer(
+        child: ListView(
+          children: [
+            DrawerHeader(
+              decoration: BoxDecoration(color: Colors.red[300]),
+              child: Column(
+                children: [
+                  Image.asset("assets/images/logo.png",
+                      height: 80, width: 80, errorBuilder:
+                          (BuildContext context, Object exception,
+                          StackTrace? stackTrace) {
+                        return Icon(Icons.error, color: Colors.red, size: 60);
+                      }),
+
+                  Text(
+                    "Global Reciprocal Colleges",
+                    style: TextStyle(color: Colors.red),
+                  ),
+                ],
+              ),
+            ),
+            ListTile(title: Text("Home")),
+            ListTile(title: Text("Mission")),
+            ListTile(title: Text("Vision")),
+            ListTile(title: Text("Colleges")),
+          ],
+        ),
+
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+
+            Text(
+              "Global Reciprocal Colleges",
+              style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.red[400]),
+              textAlign: TextAlign.center,
+            ),
+            SizedBox(height: 20),
+            Card(
+              child: Padding(
+
+                padding: EdgeInsets.all(16),
+                child: Column(
+                  children: [
+                    Text("Mission",
+                        style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.red[400])),
+
+                    SizedBox(height: 10),
+                    Text(
+                      "GRC is creating a culture for successful, socially responsible, morally upright skilled workers and highly competent professionals through values-based quality education.",
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(height: 20),
+            Card(
+              child: Padding(
+
+                padding: EdgeInsets.all(16),
+                child: Column(
+                  children: [
+                    Text("Vision",
+                        style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.red[400])),
+
+                    SizedBox(height: 10),
+                    Text(
+                      "A global community of excellent individuals with values.",
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(height: 20),
+            Text("Colleges",
+                style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.red[400])),
+            SizedBox(height: 20),
+            Column(
+              children: [
+                collegeCard("assets/images/BSBA.jpg", "Bachelor of Science in Business Administration"),
+                collegeCard("assets/images/BSA.jpg", "Bachelor of Science in Accountancy"),
+                collegeCard("assets/images/BSIT.jpg", "Bachelor of Science in Information Technology"),
+                collegeCard("assets/images/EDUC.jpg", "Bachelor of Science in Education"),
+                collegeCard("assets/images/OSA.jpg", "Office of Student Affair"),
+                collegeCard("assets/images/LIBRARY.jpg", "Library"),
+              ],
+
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget collegeCard(String imagePath, String title) {
+    return Card(
+      margin: EdgeInsets.only(bottom: 16),
+      child: Column(
+        children: [
+          Image.asset(imagePath, height: 120, width: double.infinity, fit: BoxFit.cover, errorBuilder:
+              (BuildContext context, Object exception, StackTrace? stackTrace) {
+            return Container(
+              height: 120,
+              color: Colors.grey[300],
+              child: Center(
+                child: Text(" "),
+              ),
+            );
+          }),
+          Padding(
+            padding: EdgeInsets.all(8),
+            child: Text(title,
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
